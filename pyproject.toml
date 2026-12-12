@@ -1,0 +1,53 @@
+# audiostage のパッケージ定義。
+#
+#   python -m pip install -e .            開発中はこれ
+#   python -m pip install -e .[test]      テストの部品も入れる
+#   python -m pip install -e .[build]     exe を作る部品（PyInstaller）も入れる
+#   python -m pip wheel --no-deps .       配布用の wheel を作る
+#
+# audiospace は PyPI に無いので、先に audiospace の wheel を入れておく（README を参照）。
+
+[build-system]
+requires = ["setuptools>=77"]  # license の SPDX 表記（PEP 639）に必要
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiostage"
+dynamic = ["version"]
+description = "画面を見ずに、音と読み上げでゲームを作るための土台（Windows、Python）"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Takahashi" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["audio-game", "accessibility", "screen-reader", "blind", "game-framework", "pygame"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Japanese",
+    "Natural Language :: English",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Adaptive Technologies",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "audiospace[playback]>=0.8.7",   # 実機で鳴らす部品（sounddevice、soundfile）も入れる
+    "numpy>=1.26",
+    "pygame-ce>=2.5",
+    "accessible_output2>=0.17; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+build = ["pyinstaller>=6"]
+
+[project.urls]
+Homepage = "https://github.com/Takahashi618/audiostage"
+
+[tool.setuptools]
+packages = ["audiostage"]
+
+[tool.setuptools.dynamic]
+version = { attr = "audiostage.__version__" }

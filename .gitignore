@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+*.whl
+
+# 遊んだ記録（設定、キー、セーブ）。ソースから動かすと、ゲームのフォルダの data に書く
+data/
+# 見本の動作ログ
+logs/
